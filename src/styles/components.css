@@ -327,6 +327,9 @@ html.dark .theme-icon-sun {
   cursor: pointer;
   font-size: 0.85rem;
   text-align: left;
+
+  /* Own pace: the theme fade's 700 ms (base.css) would drag on hover. */
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .sort-option:hover,

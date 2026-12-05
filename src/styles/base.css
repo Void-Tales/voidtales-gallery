@@ -84,6 +84,22 @@ html {
   scrollbar-color: var(--scroll-thumb) var(--bg);
 }
 
+/* Dark/light switch fades like the portal's: colour props only, so it doesn't
+   fight layout or motion. Zero specificity, so anything with its own
+   transition keeps it. No fade on first paint: ThemeInit sets the class before. */
+@media (prefers-reduced-motion: no-preference) {
+  *,
+  *::before,
+  *::after {
+    transition:
+      background-color 700ms var(--ease),
+      color 700ms var(--ease),
+      border-color 700ms var(--ease),
+      box-shadow 700ms var(--ease),
+      scrollbar-color 700ms var(--ease);
+  }
+}
+
 :focus-visible {
   border-radius: var(--radius-sm);
   outline: 2px solid var(--accent);

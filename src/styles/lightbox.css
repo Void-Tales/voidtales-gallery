@@ -39,6 +39,12 @@ body.gscrollbar-fixer {
   fill: #fff !important;
 }
 
+/* GLightbox's own close button: hover at the pace of .glightbox-btn next to it,
+   not at the theme fade's 700 ms (base.css). */
+.gclose {
+  transition: background-color 0.2s;
+}
+
 .custom-glightbox-btns {
   position: absolute;
   z-index: 9999;
