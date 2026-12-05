@@ -333,7 +333,9 @@ body.gscrollbar-fixer {
   overflow-y: auto;
   list-style: none;
   overscroll-behavior: contain;
-  scrollbar-color: rgb(255 255 255 / 20%) transparent;
+
+  /* The lightbox is dark in both themes, so the brand violet instead of the page's thumb. */
+  scrollbar-color: color-mix(in oklab, var(--mark-ink) 55%, var(--lightbox-panel)) transparent;
   scrollbar-width: thin;
 }
 

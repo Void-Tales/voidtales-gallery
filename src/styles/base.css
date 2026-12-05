@@ -34,6 +34,10 @@ button {
 
 body {
   min-height: 100svh;
+
+  /* Every scroll box inside inherits the thumb on a see-through track, so one
+     on a raised surface gets no page-coloured stripe. */
+  scrollbar-color: var(--scroll-thumb) transparent;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -75,6 +79,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
   scrollbar-gutter: stable;
+
+  /* On the root element this styles the page scrollbar (the viewport's). */
+  scrollbar-color: var(--scroll-thumb) var(--bg);
 }
 
 :focus-visible {
