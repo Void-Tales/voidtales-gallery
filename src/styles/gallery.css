@@ -51,9 +51,30 @@
   transition: border-color var(--dur-fast) var(--ease);
 }
 
+/* Native arrow off, the sort button's chevron in its place and spacing. */
+.author-select {
+  appearance: none;
+  padding-right: calc(var(--space-3) + 0.9rem + var(--space-2));
+}
+
 .author-select:hover,
 .author-reset:hover {
   border-color: var(--accent);
+}
+
+.author-select-wrap {
+  position: relative;
+  display: flex;
+}
+
+.author-select-wrap .dropdown-arrow {
+  position: absolute;
+  top: 50%;
+
+  /* The select's 1px border, which the sort button's arrow sits inside too. */
+  right: calc(var(--space-3) + 1px);
+  pointer-events: none;
+  translate: 0 -50%;
 }
 
 .gallery-toolbar .sort-btn {
