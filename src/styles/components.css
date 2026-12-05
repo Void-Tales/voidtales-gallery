@@ -327,6 +327,7 @@ html.dark .theme-icon-sun {
   cursor: pointer;
   font-size: 0.85rem;
   text-align: left;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .sort-option:hover,

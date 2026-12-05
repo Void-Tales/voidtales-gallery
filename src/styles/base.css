@@ -34,6 +34,10 @@ button {
 
 body {
   min-height: 100svh;
+
+  /* Every scroll box inside inherits the thumb on a see-through track, so one
+     on a raised surface gets no page-coloured stripe. */
+  scrollbar-color: var(--scroll-thumb) transparent;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -75,6 +79,26 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
   scrollbar-gutter: stable;
+
+  /* On the root element this styles the page scrollbar (the viewport's). */
+  scrollbar-color: var(--scroll-thumb) var(--bg);
+}
+
+/* Dark/light switch, the same as the portal's: ThemeToggle flips the class inside
+   a view transition and the browser cross-fades a snapshot of the old page into
+   the live new one, so everything fades as one. The page takes no clicks while
+   it runs, hence 500 ms: on this curve the change is all but done after a third
+   of that. The page scrollbar fades on its own. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: scrollbar-color 500ms var(--ease);
+  }
 }
 
 :focus-visible {

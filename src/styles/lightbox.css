@@ -3,6 +3,11 @@
 /* The !important declarations here fight GLightbox's own inline/library styles.
    This is the only stylesheet allowed to use them. */
 
+/* The lightbox is dark in both themes, so are its native parts (comment field). */
+.glightbox-container {
+  color-scheme: dark;
+}
+
 /* Scroll-Lock nur über html; body darf kein Clip-Container werden,
    sonst verliert der Sticky-Header seinen Viewport-Bezug. */
 body.glightbox-open {
@@ -37,6 +42,11 @@ body.gscrollbar-fixer {
   width: 26px !important;
   height: 26px !important;
   fill: #fff !important;
+}
+
+/* GLightbox's own close button: hover at the pace of .glightbox-btn next to it. */
+.gclose {
+  transition: background-color 0.2s;
 }
 
 .custom-glightbox-btns {
@@ -333,7 +343,9 @@ body.gscrollbar-fixer {
   overflow-y: auto;
   list-style: none;
   overscroll-behavior: contain;
-  scrollbar-color: rgb(255 255 255 / 20%) transparent;
+
+  /* The lightbox is dark in both themes, so the brand violet instead of the page's thumb. */
+  scrollbar-color: color-mix(in oklab, var(--mark-ink) 55%, var(--lightbox-panel)) transparent;
   scrollbar-width: thin;
 }
 

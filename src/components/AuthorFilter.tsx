@@ -35,20 +35,26 @@ export default function AuthorFilter({ authors, total }: Props) {
 
   return (
     <>
-      <select
-        ref={select}
-        class="author-select"
-        aria-label="Show screenshots by"
-        value={author}
-        onChange={(e) => choose(e.currentTarget.value)}
-      >
-        <option value="">All players</option>
-        {authors.map(([name]) => (
-          <option value={name} key={name}>
-            {name}
-          </option>
-        ))}
-      </select>
+      {/* Each browser draws its own arrow; this one is the sort button's. */}
+      <span class="author-select-wrap">
+        <select
+          ref={select}
+          class="author-select"
+          aria-label="Show screenshots by"
+          value={author}
+          onChange={(e) => choose(e.currentTarget.value)}
+        >
+          <option value="">All players</option>
+          {authors.map(([name]) => (
+            <option value={name} key={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </span>
       {author && (
         <button type="button" class="author-reset" onClick={() => choose("")}>
           Show everyone

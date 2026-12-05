@@ -117,7 +117,7 @@ export default function SortSelector({ defaultSort = "date-desc" }: { defaultSor
         <span class="sort-icon">{currentOption?.icon}</span>
         <span class="sort-label">{currentOption?.label}</span>
         <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d={isOpen ? "M6 9l6 6 6-6" : "M9 6l6 6 6-6"} />
+          <path d={isOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} />
         </svg>
       </button>
       <ul class="sort-dropdown" id="sort-dropdown">
