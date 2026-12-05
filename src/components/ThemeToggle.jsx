@@ -17,8 +17,21 @@ export default function ThemeToggle() {
     const newDark = !dark;
     const value = newDark ? 'dark' : 'light';
     setDark(newDark);
-    document.documentElement.classList.toggle('dark', newDark);
-    document.documentElement.setAttribute('data-theme', value);
+    const flip = () => {
+      document.documentElement.classList.toggle('dark', newDark);
+      document.documentElement.setAttribute('data-theme', value);
+    };
+    // One cross-fade of two snapshots on the compositor (base.css,
+    // ::view-transition). A colour transition on every element ran ~780 of them
+    // at once and dropped most frames, and gradients and anything with its own
+    // transition snapped instead of fading. Without the API: instant.
+    // A toggle during the fade skips the running one; its `ready` then rejects,
+    // which is expected and would otherwise land in the console as an error.
+    if ('startViewTransition' in document && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(flip).ready.catch(() => {});
+    } else {
+      flip();
+    }
     document.cookie = `theme=${value}; Domain=.voidtales.win; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
     try {
       localStorage.setItem('theme', value);

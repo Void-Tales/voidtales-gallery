@@ -84,19 +84,20 @@ html {
   scrollbar-color: var(--scroll-thumb) var(--bg);
 }
 
-/* Dark/light switch fades like the portal's: colour props only, so it doesn't
-   fight layout or motion. Zero specificity, so anything with its own
-   transition keeps it. No fade on first paint: ThemeInit sets the class before. */
+/* Dark/light switch, the same as the portal's: ThemeToggle flips the class inside
+   a view transition and the browser cross-fades a snapshot of the old page into
+   the live new one, so everything fades as one. The page takes no clicks while
+   it runs, hence 500 ms: on this curve the change is all but done after a third
+   of that. The page scrollbar fades on its own. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  *,
-  *::before,
-  *::after {
-    transition:
-      background-color 700ms var(--ease),
-      color 700ms var(--ease),
-      border-color 700ms var(--ease),
-      box-shadow 700ms var(--ease),
-      scrollbar-color 700ms var(--ease);
+  html {
+    transition: scrollbar-color 500ms var(--ease);
   }
 }
 
