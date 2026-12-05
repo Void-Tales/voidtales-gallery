@@ -1,5 +1,6 @@
-# Weekly update PRs; nothing deploys until one is merged. Minor and patch come
-# as one grouped PR, majors one PR each.
+# Monthly update PRs; nothing deploys until one is merged. Minor and patch come
+# as one grouped PR, majors one PR each. Security updates do not wait for the
+# schedule.
 #
 # cooldown: pnpm 11 refuses packages younger than a day (minimumReleaseAge), so
 # a PR for a release from this morning would fail its own install. Security
@@ -9,7 +10,7 @@ updates:
   - package-ecosystem: "npm" # reads pnpm-lock.yaml
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 3
     groups:
@@ -27,14 +28,18 @@ updates:
       - "/"
       - "/api"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 3
+    ignore:
+      # Odd majors never become LTS. The next LTS is bumped by hand.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       actions:
         patterns: ["*"]
