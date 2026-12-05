@@ -73,6 +73,10 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 0.5s;
   --dur-fast: 0.2s;
+
+  /* Native parts (select list, form controls) follow the chosen theme, not
+     the OS: ThemeInit always sets one, and without JS the page is light. */
+  color-scheme: light;
 }
 
 html.dark,
@@ -91,4 +95,6 @@ html[data-theme='dark'] {
   --skeleton-shimmer: rgb(236 232 246 / 9%);
   --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
   --shadow-2: 0 8px 24px rgb(0 0 0 / 55%), 0 2px 8px rgb(0 0 0 / 40%);
+
+  color-scheme: dark;
 }

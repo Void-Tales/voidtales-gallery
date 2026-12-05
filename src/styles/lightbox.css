@@ -3,6 +3,11 @@
 /* The !important declarations here fight GLightbox's own inline/library styles.
    This is the only stylesheet allowed to use them. */
 
+/* The lightbox is dark in both themes, so are its native parts (comment field). */
+.glightbox-container {
+  color-scheme: dark;
+}
+
 /* Scroll-Lock nur über html; body darf kein Clip-Container werden,
    sonst verliert der Sticky-Header seinen Viewport-Bezug. */
 body.glightbox-open {
