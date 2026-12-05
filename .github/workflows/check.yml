@@ -1,0 +1,32 @@
+name: Check
+
+# Builds every pull request the way the image does, without pushing or
+# deploying. Merging to main is the deploy, so a bump that breaks the build has
+# to fail here first. Needs no secrets: Dependabot PRs get none.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The job id is the required status check on main. Renaming it locks main.
+  pr-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24 # same major as the Dockerfile
+      - run: corepack enable # pnpm version from packageManager
+      - run: pnpm install --frozen-lockfile
+      # Dummy photos instead of the media host, enough for the full build.
+      - run: pnpm run gen:testdata
+      - run: pnpm run build
