@@ -6,7 +6,7 @@
 ![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=white)
 ![Node ≥ 22.12](https://img.shields.io/badge/Node-%E2%89%A5%2022.12-5FA04E?logo=node.js&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-F69220?logo=pnpm&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-a78bfa)
+![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-a78bfa)
 
 The screenshot gallery of the Void Tales Minecraft server, live at
 [gallery.voidtales.win](https://gallery.voidtales.win).
@@ -27,4 +27,4 @@ Questions: [Discord](https://discord.gg/QEMQsFect6).
 
 ## License
 
-[MIT](LICENSE)
+[CC BY-NC-SA 4.0](LICENSE)
