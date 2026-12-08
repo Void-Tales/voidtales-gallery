@@ -58,7 +58,7 @@ export const siteConfig = {
   // Footer configuration: Defines content for the site footer
   footer: {
     // Same line as the portal footer.
-    copyright: 'Void Tales · Created by Hyphonical & Inventory 💙 · Not affiliated with Mojang or Microsoft.',
+    copyright: 'Void Tales · Screenshots by their creators · Not affiliated with Mojang or Microsoft.',
   },
 
   // The network this gallery belongs to: header brand and footer, as on the portal.
