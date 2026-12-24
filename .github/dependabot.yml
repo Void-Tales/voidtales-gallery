@@ -2,6 +2,9 @@
 # as one grouped PR, majors one PR each. Security updates do not wait for the
 # schedule.
 #
+# No docker entry: the base images carry no digest and no full version, so there is
+# nothing to bump. The weekly build picks up new ones. Node majors go by hand (LTS).
+#
 # cooldown: pnpm 11 refuses packages younger than a day (minimumReleaseAge), so
 # a PR for a release from this morning would fail its own install. Security
 # updates ignore the cooldown.
@@ -21,19 +24,6 @@ updates:
     ignore:
       # @astrojs/check only accepts typescript ^5 || ^6.
       - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-
-  - package-ecosystem: "docker"
-    directories:
-      - "/"
-      - "/api"
-    schedule:
-      interval: "monthly"
-    cooldown:
-      default-days: 3
-    ignore:
-      # Odd majors never become LTS. The next LTS is bumped by hand.
-      - dependency-name: "node"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"

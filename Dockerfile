@@ -1,5 +1,6 @@
 # Stage 1: Base image for all subsequent stages, using a minimal Node.js environment
-FROM node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS base
+# No digest on node and nginx: the weekly build then picks up their security updates.
+FROM node:24-alpine AS base
 
 # Optional build arguments for remote downloads (handled in CI workflow)
 ARG EXT_DL_URL_MARKDOWN
@@ -47,7 +48,7 @@ RUN pnpm run build
 # ------------------------------------------------------------
 
 # Stage 3: Final production image for serving static files with Nginx
-FROM nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM nginx:alpine
 # The edge keeps HTML for 5 min, and that HTML still points at the previous
 # build's hashed CSS/JS. Carry those over (as the portal does), or a deploy
 # serves unstyled pages without lightbox until the edge copy expires.
