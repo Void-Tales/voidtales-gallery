@@ -1,13 +1,14 @@
-# Monthly update PRs; nothing deploys until one is merged. Minor and patch come
-# as one grouped PR, majors one PR each. Security updates do not wait for the
-# schedule.
+# Monthly update PRs. npm minor and patch come as one grouped PR, which
+# dependabot-merge.yml merges and deploys once Check is green. Majors come one PR
+# each and wait for a human, like the GitHub Actions bumps. Security updates do
+# not wait for the schedule.
 #
 # No docker entry: the base images carry no digest and no full version, so there is
 # nothing to bump. The weekly build picks up new ones. Node majors go by hand (LTS).
 #
 # cooldown: pnpm 11 refuses packages younger than a day (minimumReleaseAge), so
-# a PR for a release from this morning would fail its own install. Security
-# updates ignore the cooldown.
+# a PR for a release from this morning would fail its own install. A week, because
+# nobody looks at these before they go live. Security updates ignore the cooldown.
 version: 2
 updates:
   - package-ecosystem: "npm" # reads pnpm-lock.yaml
@@ -15,7 +16,7 @@ updates:
     schedule:
       interval: "monthly"
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
       minor-and-patch:
         applies-to: version-updates
