@@ -4,3 +4,11 @@
 allowBuilds:
   esbuild: true
   sharp: true
+
+# css-what, css-select, domutils and parse5 advisories: the parents still ask for
+# the vulnerable majors. Drop a line once its parent asks for the fixed one.
+overrides:
+  "svgo>css-select": ^7.0.0
+  "svgo>css-what": ^8.1.0
+  "vite-prerender-plugin>node-html-parser": ^9.0.0
+  "postcss-html>htmlparser2": ^12.0.0

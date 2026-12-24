@@ -44,19 +44,11 @@ jobs:
       - name: 🔧 Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
-      # 🔧 Restore npm cache for cache key generation
-      - name: 🔧 Restore npm cache for cache key generation
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-npm-cheerio-${{ hashFiles('scripts/get-cache-key.cjs') }}
-          restore-keys: |
-            ${{ runner.os }}-npm-cheerio-
-
-      # 📦 Install dependencies for cache key generation
-      - name: 📦 Install dependencies for cache key generation
-        run: npm install cheerio
-        shell: bash
+      # 📦 Install project dependencies
+      - name: 📦 Install project dependencies
+        run: |
+          npm install -g pnpm@11.11.0
+          pnpm install --frozen-lockfile
 
       # 🔑 Generate dynamic cache key from remote files
       - name: 🔑 Generate dynamic cache key from remote files
@@ -79,12 +71,6 @@ jobs:
             public/images/original
           key: ${{ runner.os }}-downloads-${{ steps.remote-key-gen.outputs.cache-key }}-
           restore-keys: ${{ env.FORCE_CACHE_INVALIDATE == 'true' && '' || runner.os == 'Linux' && 'Linux-downloads-' || runner.os == 'Windows' && 'Windows-downloads-' || runner.os == 'macOS' && 'macOS-downloads-' }}
-
-      # 📦 Install project dependencies
-      - name: 📦 Install project dependencies
-        run: |
-          npm install -g pnpm@11.11.0
-          pnpm install --frozen-lockfile
 
       # 📥 Download files if not cached
       - name: 📥 Download files (if not cached)

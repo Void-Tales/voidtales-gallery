@@ -3,7 +3,6 @@
 // login page with 200) fails the build everywhere instead of looking like "no files".
 const fs = require('fs');
 const path = require('path');
-const cheerio = require('cheerio');
 
 // Plain file names only: no paths, no "../", no absolute URLs out of the listing.
 const SAFE_NAME = /^[\w.-]+$/;
@@ -16,12 +15,11 @@ const fail = (message) => {
 async function fetchListing(url, pattern) {
   const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const $ = cheerio.load(await res.text());
   const files = new Set();
-  $('a').each((_, el) => {
-    const href = $(el).attr('href') ?? '';
+  // nginx autoindex, one <a href="name"> per file; SAFE_NAME drops everything else.
+  for (const [, href] of (await res.text()).matchAll(/<a\s[^>]*?href="([^"]*)"/gi)) {
     if (SAFE_NAME.test(href) && pattern.test(href)) files.add(href);
-  });
+  }
   return [...files].sort();
 }
 
